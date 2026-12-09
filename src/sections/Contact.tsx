@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUp, Check, Copy, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUp, Check, Copy, Download, Mail, MapPin, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons'
 import { ease, Magnetic, PrimaryButton, Reveal } from '../components/ui'
@@ -94,6 +94,15 @@ export function Contact() {
                 </Magnetic>
               </li>
             ))}
+            {profile.cv && (
+              <li>
+                <Magnetic>
+                  <a href={profile.cv} download="Siwar-Maaoui-CV.pdf" className="chip border-blush/40 px-5 py-3 text-blush transition hover:bg-blush/10">
+                    <Download className="h-4 w-4" /> Download CV
+                  </a>
+                </Magnetic>
+              </li>
+            )}
             {contact.showPhone && contact.phone && (
               <li>
                 <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="chip px-5 py-3 transition hover:border-blush/40 hover:text-blush">

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion'
-import { ArrowDownRight, BrainCircuit, Cpu, Sparkles, Database } from 'lucide-react'
+import { ArrowDownRight, BrainCircuit, Cpu, Download, Database } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
 import { useFinePointer, useIsMobile, usePrefersReducedMotion } from '../hooks/useMedia'
@@ -10,7 +10,7 @@ const HeroScene = lazy(() => import('../three/HeroScene'))
 
 function Letters({ text, delay, className }: { text: string; delay: number; className?: string }) {
   return (
-    <span className={`inline-flex overflow-hidden pb-[0.08em] ${className ?? ''}`} aria-hidden>
+    <span className={`flex overflow-hidden pb-[0.08em] ${className ?? ''}`} aria-hidden>
       {text.split('').map((ch, i) => (
         <motion.span
           key={i}
@@ -57,9 +57,9 @@ function RotatingRole() {
 }
 
 const floatChips = [
-  { label: 'Data Science', icon: Database, cls: 'left-[-8%] top-[22%] md:left-[-14%]', d: 0 },
-  { label: 'AI · ML', icon: BrainCircuit, cls: 'right-[-6%] top-[40%] md:right-[-12%]', d: 1.2 },
-  { label: 'IoT · ESP32', icon: Cpu, cls: 'left-[-4%] bottom-[16%] md:left-[-10%]', d: 2.1 },
+  { label: 'Data Science', icon: Database, cls: 'left-[1%] top-[22%] md:left-[-14%]', d: 0 },
+  { label: 'AI · ML', icon: BrainCircuit, cls: 'right-[1%] top-[40%] md:right-[-12%]', d: 1.2 },
+  { label: 'IoT · ESP32', icon: Cpu, cls: 'left-[1%] bottom-[16%] md:left-[-10%]', d: 2.1 },
 ]
 
 function Portrait({ ready }: { ready: boolean }) {
@@ -218,11 +218,11 @@ export function Hero({ ready }: { ready: boolean }) {
             </span>
             {ready && (
               <>
-                <Letters text={profile.firstName.toUpperCase()} delay={0.1} className="block text-[clamp(3.6rem,13vw,10.5rem)]" />
+                <Letters text={profile.firstName.toUpperCase()} delay={0.1} className="block text-[clamp(2.5rem,8.5vw,6.25rem)]" />
                 <Letters
                   text={profile.lastName.toUpperCase()}
                   delay={0.35}
-                  className="block text-[clamp(3.6rem,13vw,10.5rem)] text-gradient-anim"
+                  className="block text-[clamp(2.5rem,8.5vw,6.25rem)] text-gradient-anim"
                 />
               </>
             )}
@@ -253,12 +253,17 @@ export function Hero({ ready }: { ready: boolean }) {
             transition={{ duration: 1, delay: 1.15, ease }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            <PrimaryButton onClick={() => scrollTo('#about')} icon={<Sparkles className="h-4 w-4" />}>
+            <PrimaryButton onClick={() => scrollTo('#about')}>
               Explore My Universe
             </PrimaryButton>
             <PrimaryButton variant="ghost" onClick={() => scrollTo('#agv')} icon={<ArrowDownRight className="h-4 w-4" />}>
               The AGV Project
             </PrimaryButton>
+            {profile.cv && (
+              <PrimaryButton variant="ghost" href={profile.cv} download="Siwar-Maaoui-CV.pdf" icon={<Download className="h-4 w-4" />}>
+                Download CV
+              </PrimaryButton>
+            )}
           </motion.div>
         </motion.div>
 
@@ -272,7 +277,7 @@ export function Hero({ ready }: { ready: boolean }) {
         type="button"
         onClick={() => scrollTo('#about')}
         aria-label="Scroll to About"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex [@media(max-height:760px)]:!hidden"
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 1.8, duration: 1 }}

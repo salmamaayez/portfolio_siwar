@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { Download } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { sections, profile } from '../data/content'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
@@ -60,7 +61,9 @@ export function Nav() {
         style={{ scaleX: progress }}
       />
 
-      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 pt-4 sm:px-8 lg:px-10">
+      <header
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-3 transition-colors duration-500 sm:px-8 lg:px-10 ${scrolled ? "border-b border-pearl/5 bg-ink/75 backdrop-blur-xl" : "border-b border-transparent"}`}
+      >
         <button
           type="button"
           onClick={() => go('home')}
@@ -81,7 +84,7 @@ export function Nav() {
         {/* desktop pill */}
         <nav
           aria-label="Primary"
-          className={`absolute left-1/2 top-4 hidden -translate-x-1/2 rounded-full glass p-1.5 transition-all duration-700 lg:block ${scrolled ? 'shadow-[0_10px_40px_-15px_#000]' : ''}`}
+          className={`absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 rounded-full glass p-1.5 transition-all duration-700 xl:block ${scrolled ? 'shadow-[0_10px_40px_-15px_#000]' : ''}`}
         >
           <ul className="flex items-center">
             {sections.map((s) => (
@@ -90,7 +93,7 @@ export function Nav() {
                   type="button"
                   onClick={() => go(s.id)}
                   aria-current={active === s.id ? 'true' : undefined}
-                  className={`relative rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300 xl:px-4 ${active === s.id ? 'text-ink' : 'text-pearl/70 hover:text-pearl'}`}
+                  className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300 2xl:px-4 ${active === s.id ? 'text-ink' : 'text-pearl/70 hover:text-pearl'}`}
                   data-cursor="link"
                 >
                   {active === s.id && (
@@ -108,14 +111,26 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="hidden font-mono text-xs text-muted md:block lg:hidden xl:block">
+          {profile.cv && (
+            <a
+              href={profile.cv}
+              download="Siwar-Maaoui-CV.pdf"
+              className="flex h-11 items-center gap-2 rounded-full glass px-4 text-xs font-semibold text-pearl transition hover:border-blush/40 hover:text-blush"
+              aria-label="Download CV (PDF)"
+              data-cursor="link"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              <span className="hidden sm:inline">CV</span>
+            </a>
+          )}
+          <span className="hidden font-mono text-xs text-muted md:block">
             <span className="text-blush">{String(Math.max(activeIndex, 0) + 1).padStart(2, '0')}</span> /{' '}
             {String(sections.length).padStart(2, '0')}
           </span>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full glass lg:hidden"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full glass xl:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -142,7 +157,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-30 flex flex-col bg-ink/95 px-6 pb-10 pt-24 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-30 flex flex-col bg-ink/95 px-6 pb-10 pt-24 backdrop-blur-xl xl:hidden"
             initial={{ clipPath: 'circle(0% at calc(100% - 44px) 38px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 44px) 38px)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 44px) 38px)' }}
@@ -172,6 +187,19 @@ export function Nav() {
                 </motion.li>
               ))}
             </ul>
+            {profile.cv && (
+              <motion.a
+                href={profile.cv}
+                download="Siwar-Maaoui-CV.pdf"
+                className="relative mb-8 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-blush to-lavender px-6 py-3.5 text-sm font-semibold text-ink"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.6, ease }}
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                Download CV
+              </motion.a>
+            )}
             <p className="relative eyebrow">
               {profile.role} · {profile.track}
             </p>

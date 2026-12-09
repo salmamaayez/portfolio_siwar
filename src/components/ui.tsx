@@ -142,6 +142,7 @@ export function PrimaryButton({
   icon,
   variant = 'solid',
   ariaLabel,
+  download,
 }: {
   children: ReactNode
   onClick?: () => void
@@ -149,6 +150,7 @@ export function PrimaryButton({
   icon?: ReactNode
   variant?: 'solid' | 'ghost'
   ariaLabel?: string
+  download?: string
 }) {
   const cls =
     variant === 'solid'
@@ -166,7 +168,7 @@ export function PrimaryButton({
   return (
     <Magnetic>
       {href ? (
-        <a href={href} className={cls} data-cursor="link" aria-label={ariaLabel} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+        <a href={href} className={cls} data-cursor="link" aria-label={ariaLabel} download={download} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
           {inner}
         </a>
       ) : (

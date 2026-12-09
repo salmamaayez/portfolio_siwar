@@ -25,6 +25,8 @@ export const profile = {
   tagline: 'Turning data into intelligence, and ideas into impact.',
   /** Rotating words in the hero. */
   rotatingRoles: ['Data Science', 'Machine Learning', 'Artificial Intelligence', 'Internet of Things'],
+  /** Downloadable CV (file in public/cv/). Set to null to hide every CV button. */
+  cv: '/cv/Siwar-Maaoui-CV.pdf' as string | null,
   photo: {
     cutout: '/images/siwar-cutout.webp', // background-removed portrait (hero)
     portrait: '/images/siwar-portrait.webp', // original photo, editorial crop (about)
